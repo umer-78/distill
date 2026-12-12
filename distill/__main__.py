@@ -12,8 +12,8 @@ def report(r):
     pct = lambda x: f"{100 * x:.1f}%"
     t, s = r["teacher"], r["students"]
     names = [("tfidf", s["tfidf"]), ("bge", s["bge"])]
-    lines = [f"{r['examples']:,} teacher-labelled texts ({r['dropped_off_schema']} off-schema answers dropped); "
-             f"{r['train']:,} train, {r['val']} validation and {r['test']} test reviews, plus {r['test_variants']} test variants.", "",
+    lines = [(f"{r['examples']:,} teacher-labelled texts ({r['dropped_off_schema']} off-schema answers dropped); "
+             f"{r['train']:,} train, {r['val']} validation and {r['test']} test reviews, plus {r['test_variants']} test variants."), "",
              "| | Teacher (GPT-3.5 Turbo) | " + " | ".join(m["name"] for _, m in names) + " |", "|---|---|---|---|",
              f"| Accuracy on test reviews | {pct(t['accuracy'])} | " + " | ".join(pct(m["accuracy"]) for _, m in names) + " |",
              "| Agreement with the teacher | — | " + " | ".join(pct(m["agreement"]) for _, m in names) + " |",
@@ -29,8 +29,8 @@ def report(r):
              "| Requests per month | Teacher | Student |", "|---|---|---|"]
     econ = s["bge"]["economics"]
     lines += [f"| {m['requests']:,} | ${m['teacher']:,.0f} | ${m['student']:,.0f} |" for m in econ["monthly"]]
-    lines += ["", f"Owning the student is cheaper above **{econ['break_even_per_month']:,} requests a month**, including "
-              f"${econ['labelling_cost']:,.2f} of teacher labelling for the training set, spread over a year.", "",
+    lines += ["", (f"Owning the student is cheaper above **{econ['break_even_per_month']:,} requests a month**, including "
+              f"${econ['labelling_cost']:,.2f} of teacher labelling for the training set, spread over a year."), "",
               "## Learning curve (bge student, trained on the teacher's labels)", "",
               "| Training reviews | Examples with variants | Accuracy | Agreement with teacher |", "|---|---|---|---|"]
     lines += [f"| {c['reviews']} | {c['examples']} | {pct(c['accuracy'])} | {pct(c['agreement'])} |" for c in r["learning_curve"]]

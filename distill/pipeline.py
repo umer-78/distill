@@ -120,7 +120,7 @@ def run(seed=0):
         model, c = tuned(make, train, val)
         on_gold, _ = tuned(make, train, val, labels="gold")
         texts = [e["text"] for e in test]
-        live = (lambda t: model.predict(t, live=True)) if key == "bge" else model.predict
+        live = (lambda t: model.predict(t, live=True)) if key == "bge" else model.predict  # noqa: B023 (used within this iteration)
         s = speed(live, texts)
         p, pv = model.predict(texts), model.predict([e["text"] for e in test_variants])
         out["students"][key] = {"name": model.name, "C": c, "accuracy": float(np.mean(p == gold(test))),
